@@ -1,17 +1,19 @@
 import 'package:flutter/material.dart';
 
 void main() {
-  runApp(MyApp());
+  runApp(const MyApp());
 }
 
 class MyApp extends StatelessWidget {
+  const MyApp({super.key});
+
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
       title: "Widgets de base",
       home: Scaffold(
         appBar: AppBar(
-          title: Text('Atelier 2'),
+          title: const Text('Atelier 2'),
           centerTitle: true,
           backgroundColor: Colors.blueAccent,
         ),
@@ -19,24 +21,46 @@ class MyApp extends StatelessWidget {
           alignment: Alignment.topCenter,
           child: Column(
             children: [
-              SizedBox(height: 20),
-              Text(
+              const SizedBox(height: 20),
+              const Text(
                 'Bienvenue dans cet atelier !',
-                style: TextStyle(
-                  fontSize: 24,
-                  fontWeight: FontWeight.bold,
-                  color: Colors.blueAccent,
-                ),
+                style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
               ),
-              SizedBox(height: 20),
+              const SizedBox(height: 20),
               Image.network(
-                'https://picsum.photos/300/200',
-                width: 200,
+                "https://picsum.photos/300/200",
+                width: 300,
+                height: 200,
               ),
-              SizedBox(height: 20),
-              Text(
-                'Découvrez comment construire une interface simple et élégante.',
+              const SizedBox(height: 20),
+              const Text(
+                "Découvrez comment construire une interface simple et élégante.",
                 style: TextStyle(fontSize: 16),
+              ),
+              const SizedBox(height: 30),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                children: [
+                  ElevatedButton(
+                    onPressed: () {
+                      print("Tu as cliqué sur Commencer.");
+                    },
+                    child: const Text('Commencer'),
+                  ),
+                  OutlinedButton(
+                    onPressed: () {
+                      print("Tu as cliqué sur En savoir plus.");
+                    },
+                    child: const Text('En savoir plus'),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 20),
+              TextButton(
+                onPressed: () {
+                  print("Tu as cliqué sur le TextButton.");
+                },
+                child: const Text('TextButton'),
               ),
             ],
           ),
